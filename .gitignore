@@ -1,0 +1,16 @@
+# Gerado. Sai do build, nao da mao de ninguem.
+upload-principal/
+
+node_modules/
+
+# Credenciais: nada disto entra no repositorio.
+*.json.key
+*-config.php
+.env
+.env.*
+
+# Anotacoes locais
+*.local.md
+
+# Originais das imagens (as otimizadas estao em build/images/)
+imagens/

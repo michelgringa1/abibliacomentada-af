@@ -1,0 +1,51 @@
+name: Construir e publicar
+
+# Padrão dos sites do Michel (Lupa Inversora, andreavermont.blog):
+#   branch `fonte` = código-fonte (build/, docs). É onde se trabalha e se dá push.
+#   branch `main`  = SAÍDA do build (o site pronto). A Hostinger puxa a `main`
+#                    para a raiz do site (configurar no hPanel ou via API, perguntando a conta antes).
+# Nunca edite a `main` à mão: o próximo push na `fonte` a sobrescreve.
+on:
+  push:
+    branches: [fonte]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Construir o site
+        run: node build/build.mjs
+
+      # Trava de SEO e de regras do projeto (links de afiliado, travessão,
+      # parâmetro source, credenciais na saída, links quebrados, etc.).
+      # Sai 1 só em ERRO: se falhar, nada é publicado.
+      - name: Trava de SEO
+        run: node build/seo-gate.mjs
+
+      # Publica o conteúdo de upload-principal/ na raiz da branch main.
+      # keep_files false: o que sumiu do build some da main (e do servidor).
+      - name: Publicar na branch main
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: main
+          publish_dir: ./upload-principal
+          keep_files: false
+          enable_jekyll: true
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_message: "Build ${{ github.sha }}"
