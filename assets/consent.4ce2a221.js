@@ -51,7 +51,7 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", "Cookies");
     box.innerHTML =
-      "<p>Usamos um cookie de análise (Google Analytics) para medir as visitas. Você pode aceitar ou recusar. <a href=\"/cookies/\">Saiba mais</a></p>" +
+      "<p>Usamos cookies para personalizar a sua experiência no site. <a href=\"/cookies/\">Saiba mais</a></p>" +
       '<div class="cookie-actions">' +
       '<button type="button" class="cookie-no">Recusar</button>' +
       '<button type="button" class="cookie-yes">Aceitar</button>' +
