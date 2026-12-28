@@ -64,7 +64,7 @@ const T = {
     disclosureLabel: "Aviso de afiliado",
     amazon: "Como Associado da Amazon, recebemos por compras qualificadas.",
     consent: {
-      text: "Usamos um cookie de análise (Google Analytics) para medir as visitas. Você pode aceitar ou recusar.",
+      text: "Usamos cookies para personalizar a sua experiência no site.",
       more: "Saiba mais",
       reject: "Recusar",
       accept: "Aceitar",
