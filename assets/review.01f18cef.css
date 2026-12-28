@@ -36,17 +36,17 @@
    una palabra en serif cursiva, pildoras, tarjetas melocoton).
    Todas las cores viven aqui y en ningun otro sitio.
 
-   Contraste: el naranja de marca (#f15a23) solo va en fondos de boton y
-   elementos grandes. Para TEXTO se usa --accent (#c2410c, 5:1 sobre blanco) o
-   --brand-text (#d9480f) en titulares grandes. Los botones llevan texto de
+   Contraste: el naranja de marca (#1d6fa8) solo va en fondos de boton y
+   elementos grandes. Para TEXTO se usa --accent (#1a659a, 5:1 sobre blanco) o
+   --brand-text (#1d6fa8) en titulares grandes. Los botones llevan texto de
    1.2rem en negrita (cuenta como texto grande). */
 
 :root {
-  --brand: #f15a23;
-  --brand-hover: #de4a14;
-  --brand-text: #d9480f;
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
+  --brand: #1d6fa8;
+  --brand-hover: #17598a;
+  --brand-text: #1d6fa8;
+  --accent: #1a659a;
+  --accent-hover: #124a72;
 
   --ink: #161e2a;
   --ink-dim: #595959;
@@ -56,9 +56,9 @@
   --bg-tint: #fafaf9;
   --card: #ffffff;
   --line: #ece7e2;
-  --peach: #fff8f3;
-  --peach-line: #f1dccd;
-  --peach-strong: #ffe6d5;
+  --peach: #f3f9fd;
+  --peach-line: #d3e6f4;
+  --peach-strong: #dceefb;
 
   --good-bg: #f0fdf4;
   --good-line: #bbf7d0;
@@ -67,8 +67,8 @@
   --bad-line: #fecaca;
   --bad-ink: #b91c1c;
 
-  --grad-hero: linear-gradient(to top, #fff3eb, #ffe6d5, #ffdac0, #ffcdac, #ffc098);
-  --grad-foot: linear-gradient(to bottom, #fff3eb, #ffe6d5, #ffdac0, #ffcdac, #ffc098);
+  --grad-hero: linear-gradient(to top, #eef7fd, #dceefb, #cfe7f8, #bfdff5, #a9d4f1);
+  --grad-foot: linear-gradient(to bottom, #eef7fd, #dceefb, #cfe7f8, #bfdff5, #a9d4f1);
 
   /* alias que usan los componentes */
   --accent-soft: var(--peach);
@@ -165,7 +165,7 @@ strong { color: var(--ink); }
   background: var(--brand); color: #fff; text-decoration: none;
   border-radius: 999px; padding: 1rem 2.1rem;
   font-weight: 800; font-size: 1.2rem; line-height: 1.2;
-  box-shadow: 0 14px 28px -14px rgba(241, 90, 35, 0.85);
+  box-shadow: 0 14px 28px -14px rgba(29, 111, 168, 0.85);
   transition: background 0.18s ease, transform 0.18s ease;
 }
 .btn-acc:hover { color: #fff; background: var(--brand-hover); transform: translateY(-1px); }
@@ -277,7 +277,7 @@ strong { color: var(--ink); }
 .cta-box {
   margin: 1.8rem 0; padding: 1.5rem 1.4rem; text-align: center;
   background: var(--card); border: 1px solid var(--peach-line); border-radius: 18px;
-  box-shadow: 0 24px 50px -34px rgba(241, 90, 35, 0.55);
+  box-shadow: 0 24px 50px -34px rgba(29, 111, 168, 0.55);
 }
 .cta-box .cta-note { display: block; margin-top: 0.8rem; font-size: 0.85rem; color: var(--ink-faint); }
 
@@ -303,7 +303,7 @@ strong { color: var(--ink); }
   display: flex; flex-direction: column; gap: 0.5rem;
   background: var(--card); border: 1px solid var(--peach-line); border-radius: 18px;
   padding: 1.5rem 1.5rem 1.3rem; text-decoration: none; color: var(--ink-dim);
-  box-shadow: 0 24px 50px -38px rgba(241, 90, 35, 0.5);
+  box-shadow: 0 24px 50px -38px rgba(29, 111, 168, 0.5);
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
 .hub-card:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--ink-dim); }
@@ -337,7 +337,7 @@ strong { color: var(--ink); }
   background: var(--grad-foot);
   padding: 3rem 0 3.2rem;
   font-size: 0.9rem;
-  color: #6a5648;
+  color: #4a5a6a;
   text-align: center;
 }
 .foot-in { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
@@ -349,17 +349,17 @@ strong { color: var(--ink); }
 .site-footer .brand .mark { border-radius: 9px; flex: none; }
 .site-footer .brand em { font-style: normal; color: var(--brand-text); }
 .foot-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.4rem; font-weight: 600; }
-.foot-nav a { color: #6a5648; text-decoration: none; }
+.foot-nav a { color: #4a5a6a; text-decoration: none; }
 .foot-nav a:hover { color: var(--accent); }
 .foot-link {
   background: none; border: 0; padding: 0; font: inherit; font-weight: 600;
-  color: #6a5648; cursor: pointer; text-decoration: none;
+  color: #4a5a6a; cursor: pointer; text-decoration: none;
 }
 .foot-link:hover { color: var(--accent); }
-.site-footer .disclosure { font-size: 0.84rem; line-height: 1.65; color: #6a5648; max-width: 56em; }
-.site-footer .disclosure strong { color: #4a3a2e; }
+.site-footer .disclosure { font-size: 0.84rem; line-height: 1.65; color: #4a5a6a; max-width: 56em; }
+.site-footer .disclosure strong { color: #2b3a4a; }
 .site-footer .disclosure a { color: var(--accent); }
-.site-footer .fineprint { font-size: 0.78rem; line-height: 1.6; color: #7d6a5c; max-width: 56em; }
+.site-footer .fineprint { font-size: 0.78rem; line-height: 1.6; color: #5c6b7a; max-width: 56em; }
 
 /* ---- aviso de cookies (consent.js): minimalista, abajo a la derecha ---- */
 .cookie-box {
