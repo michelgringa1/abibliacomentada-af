@@ -1,0 +1,30 @@
+RewriteEngine On
+
+# Um só origem canônica: HTTPS e sem www num só 301.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^abibliacomentada-af\.online$ [NC]
+RewriteRule ^ https://abibliacomentada-af.online%{REQUEST_URI} [L,R=301]
+
+
+# Uma URL por página: /index.html e /dir/index.html apontam para /dir/.
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s/(.*)index\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain
+</IfModule>
+
+# Bloquear dotfiles
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
