@@ -28,6 +28,7 @@ git add <arquivos> && git commit -m "<mensagem>" && git push origin fonte
 - **Saida para o scanner:** `upload-principal/`
 - **Imagens:** oficiais da pagina de captura do Rodrigo Silva, autorizadas pelo Michel (28/12/2026)
 - **Excecoes ao modelo:** nenhuma
+- **Sem e-mail:** o site nao mostra e-mail nem tem pagina de contato (Michel, 28/12/2026); `/contato/` redireciona para `/sobre/`
 
 ## Planos e precos (fonte oficial, 28/12/2026)
 

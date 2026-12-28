@@ -12,7 +12,7 @@ import { homePage } from "./page-home.mjs";
 import { hubPage, sobrePage } from "./page-site.mjs";
 import { perfilPage, PERFIL_SLUG } from "./page-perfil-ejemplo.mjs";
 import { cursoPage, CURSO_SLUG } from "./page-curso-ejemplo.mjs";
-import { afiliadoPage, privacidadPage, cookiesPage, terminosPage, contactoPage } from "./page-legal.mjs";
+import { afiliadoPage, privacidadPage, cookiesPage, terminosPage } from "./page-legal.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, "..", "upload-principal");
@@ -32,7 +32,6 @@ const PAGES = [
   { slug: "privacidade", path: "privacidade/index.html", html: privacidadPage, llms: false },
   { slug: "cookies", path: "cookies/index.html", html: cookiesPage, llms: false },
   { slug: "termos", path: "termos/index.html", html: terminosPage, llms: false },
-  { slug: "contato", path: "contato/index.html", html: contactoPage, llms: false },
 ];
 
 const write = (rel, content) => {

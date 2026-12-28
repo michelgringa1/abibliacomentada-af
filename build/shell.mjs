@@ -125,7 +125,6 @@ export function siteGraph() {
       name: SITE_NAME,
       legalName: OPERADOR.nombre,
       url: `${SITE_URL}/`,
-      email: OPERADOR.email,
       description: SITE.orgDescription,
     },
     {

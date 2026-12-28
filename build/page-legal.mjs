@@ -1,7 +1,7 @@
 /* Páginas legais e institucionais (Brasil: LGPD, Marco Civil da Internet, CDC). */
 
 import { SITE_URL, SITE_NAME, SITE_LANG, siteGraph, breadcrumbGraph, reviewPage } from "./shell.mjs";
-import { OPERADOR, opNombre, opEmail, SITE } from "./site.config.mjs";
+import { OPERADOR, opNombre, SITE } from "./site.config.mjs";
 const HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export const LEGAL_FECHA = "28 de dezembro de 2026";
@@ -48,8 +48,6 @@ function legalPage({ slug, title, description, h1, lead, inner, type = "WebPage"
   });
 }
 
-const email = () => `<a href="mailto:${opEmail()}">${opEmail()}</a>`;
-
 /* ------------------------------------------------------------------ */
 
 export const afiliadoPage = legalPage({
@@ -69,9 +67,7 @@ export const afiliadoPage = legalPage({
           <li>Você paga o mesmo valor publicado por quem vende.</li>
         </ul>
         <h2>Nomes e marcas de terceiros</h2>
-        <p>Os nomes de pessoas, cursos, plataformas e instituições que aparecem neste site pertencem aos seus titulares. São usados apenas para identificar o que apresentamos.</p>
-        <h2>Dúvidas</h2>
-        <p>Se algo não ficou claro, fale com a gente pela página de <a href="/contato/">contato</a>.</p>`,
+        <p>Os nomes de pessoas, cursos, plataformas e instituições que aparecem neste site pertencem aos seus titulares. São usados apenas para identificar o que apresentamos.</p>`,
 });
 
 /* ------------------------------------------------------------------ */
@@ -79,11 +75,11 @@ export const afiliadoPage = legalPage({
 export const privacidadPage = legalPage({
   slug: "privacidade",
   title: `Política de privacidade | ${SITE_NAME}`,
-  description: `Quais dados o site ${SITE_NAME} trata, para quê, com quem compartilha e como exercer os seus direitos previstos na LGPD.`,
+  description: `Quais dados o site ${SITE_NAME} trata, para quê, com quem compartilha e quais são os seus direitos previstos na LGPD.`,
   h1: "Política de privacidade",
   lead: "Quais dados tratamos, para quê e quais são os seus direitos.",
   inner: `        <h2>Quem é o responsável</h2>
-        <p>O controlador dos dados é ${opNombre()}${OPERADOR.domicilio ? `, com endereço em ${OPERADOR.domicilio}` : ""}, responsável pelo site ${HOST}. Contato: ${email()}.</p>
+        <p>O controlador dos dados é ${opNombre()}${OPERADOR.domicilio ? `, com endereço em ${OPERADOR.domicilio}` : ""}, responsável pelo site ${HOST}.</p>
         <h2>Quais dados tratamos</h2>
         <p>Este site não tem cadastro nem formulário de inscrição e não pede dados pessoais diretamente. Tratamos apenas dados técnicos de navegação por meio do Google Analytics 4: páginas visitadas, cliques em links, tipo de dispositivo e navegador e localização aproximada.</p>
         <p>Se você aceitar o cookie de análise, o Google Analytics usa cookies para distinguir as visitas. Se recusar ou não escolher, o Google Analytics ainda pode receber sinais sem cookies, que podem incluir o endereço IP e dados do navegador. O Google informa que não registra nem armazena endereços IP no Google Analytics 4. Você pode mudar a sua escolha a qualquer momento pelo link "Configurar cookies" no rodapé. Mais detalhes na <a href="/cookies/">política de cookies</a>.</p>
@@ -91,16 +87,15 @@ export const privacidadPage = legalPage({
         <ul>
           <li><strong>Medir a audiência com cookies de análise:</strong> o seu consentimento, que pode ser retirado quando quiser.</li>
           <li><strong>Receber sinais de visita sem cookies:</strong> o legítimo interesse de saber, de forma agregada, quantas pessoas visitam o site e quais conteúdos interessam.</li>
-          <li><strong>Responder a mensagens que você enviar:</strong> o seu próprio pedido.</li>
         </ul>
         <h2>Com quem compartilhamos</h2>
         <p>Os dados de análise são processados pelo Google. Ao clicar em um link para outro site, como a página do curso ou uma plataforma de pagamento, esse site trata os seus dados conforme a política dele. Não vendemos dados pessoais.</p>
         <h2>Transferência internacional</h2>
         <p>O Google pode tratar dados fora do Brasil, inclusive nos Estados Unidos, conforme as garantias contratuais descritas por ele.</p>
         <h2>Por quanto tempo guardamos</h2>
-        <p>Os dados do Google Analytics são mantidos pelo período de retenção configurado na propriedade (de 2 a 14 meses). Mensagens enviadas por e-mail são guardadas pelo tempo necessário para atendê-las.</p>
+        <p>Os dados do Google Analytics são mantidos pelo período de retenção configurado na propriedade (de 2 a 14 meses).</p>
         <h2>Seus direitos</h2>
-        <p>A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante, entre outros, o direito de confirmar o tratamento, acessar, corrigir, anonimizar, bloquear ou eliminar dados, pedir a portabilidade, saber com quem foram compartilhados e revogar o consentimento. Para exercer esses direitos, escreva para ${email()}. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>).</p>
+        <p>A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante, entre outros, o direito de confirmar o tratamento, acessar, corrigir, anonimizar, bloquear ou eliminar dados, pedir a portabilidade, saber com quem foram compartilhados e revogar o consentimento. Você pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd" rel="noopener">gov.br/anpd</a>).</p>
         <h2>Crianças e adolescentes</h2>
         <p>Este site não é direcionado a crianças e não coleta conscientemente os dados delas.</p>
         <h2>Mudanças nesta política</h2>
@@ -148,7 +143,7 @@ export const terminosPage = legalPage({
   h1: "Termos de uso",
   lead: "Quem está por trás deste site e em quais condições ele é usado.",
   inner: `        <h2>Responsável pelo site</h2>
-        <p>O site ${HOST} é mantido por ${opNombre()}. Contato: ${email()}.</p>
+        <p>O site ${HOST} é mantido por ${opNombre()}.</p>
         <h2>Objeto</h2>
         <p>O site publica conteúdo independente sobre estudo bíblico online, em especial sobre A Bíblia Comentada. O acesso é livre e gratuito e implica a aceitação destes termos.</p>
         <h2>Caráter informativo</h2>
@@ -161,22 +156,4 @@ export const terminosPage = legalPage({
         <p>Os textos e o design do site pertencem ao responsável. Nomes, marcas e imagens de terceiros pertencem aos seus titulares.</p>
         <h2>Lei aplicável</h2>
         <p>Estes termos seguem a legislação brasileira, incluindo o Marco Civil da Internet (Lei nº 12.965/2014), sem prejuízo dos direitos previstos no Código de Defesa do Consumidor.</p>`,
-});
-
-/* ------------------------------------------------------------------ */
-
-export const contactoPage = legalPage({
-  slug: "contato",
-  type: "ContactPage",
-  title: `Contato | ${SITE_NAME}`,
-  description: `Fale com o site ${SITE_NAME} para corrigir uma informação, avisar de uma mudança no curso ou exercer os seus direitos de proteção de dados.`,
-  h1: "Contato",
-  lead: "Fale com a gente por e-mail.",
-  inner: `        <p>Escreva para ${email()}. Os motivos mais comuns são:</p>
-        <ul>
-          <li>Avisar de uma informação que mudou, como preço ou condições.</li>
-          <li>Pedir a correção de um erro.</li>
-          <li>Exercer os seus direitos de proteção de dados (veja a <a href="/privacidade/">política de privacidade</a>).</li>
-        </ul>
-        <p>Não fazemos o suporte do curso: para assuntos de compra, acesso ou reembolso, fale com a equipe de A Bíblia Comentada.</p>`,
 });

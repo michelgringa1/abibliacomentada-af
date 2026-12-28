@@ -27,14 +27,12 @@ export const SITE = {
 
 export const OPERADOR = {
   nombre: "Michel Dutra",
-  email: "contact@abibliacomentada-af.online",
   nif: "",
   domicilio: "",
 };
 
 const pendiente = (campo) => `[PENDENTE: ${campo}]`;
 export const opNombre = () => (OPERADOR.nombre && !OPERADOR.nombre.startsWith("TODO") ? OPERADOR.nombre : pendiente("nome do titular"));
-export const opEmail = () => (OPERADOR.email && !OPERADOR.email.startsWith("TODO") ? OPERADOR.email : pendiente("email de contato"));
 
 export const EXPERTS = {
   "rodrigo-silva": {
@@ -71,10 +69,9 @@ export const LEGAL_NAV = [
   ["/privacidade/", "Privacidade"],
   ["/cookies/", "Cookies"],
   ["/termos/", "Termos"],
-  ["/contato/", "Contato"],
 ];
 
-export const REDIRECTS = [];
+export const REDIRECTS = [["/contato/", "/sobre/", "Site sem contato por email (28/12/2026)."]];
 
 export const MARCA_SVG = `<svg class="mark" viewBox="0 0 64 64" role="img" aria-label="${SITE.name}" width="38" height="38">
         <rect width="64" height="64" rx="14" fill="#1b2a4a"/>
