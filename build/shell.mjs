@@ -29,7 +29,7 @@ export const LEGAL_NAV = CFG_LEGAL;
 
 /* Assets versionados por hash NO NOME (o CDN cacheia /assets/* por semanas). O hash
    sai do conteúdo JÁ RENDERIZADO (consent.js recebe os textos do idioma). */
-export const ASSET_FILES = ["review.css", "v2.css", "analytics.js", "consent.js"];
+export const ASSET_FILES = ["review.css", "v2.css", "landing.css", "analytics.js", "consent.js"];
 
 export function renderAsset(file) {
   let c = readFileSync(join(here, "shared", file), "utf8");
