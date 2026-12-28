@@ -5,6 +5,8 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^abibliacomentada-af\.online$ [NC]
 RewriteRule ^ https://abibliacomentada-af.online%{REQUEST_URI} [L,R=301]
 
+# Site sem contato por email (28/12/2026).
+RewriteRule ^contato/?$ /sobre/ [L,R=301]
 
 # Uma URL por página: /index.html e /dir/index.html apontam para /dir/.
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s/(.*)index\.html[\s?] [NC]
